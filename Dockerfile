@@ -15,6 +15,8 @@ COPY . .
 RUN npm run build
 
 FROM node:22.24.0-alpine AS runner
+# The runtime uses local executables only. Keep npm and npx in build stages.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 RUN apk upgrade --no-cache
 
 WORKDIR /app
